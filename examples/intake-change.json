@@ -1,0 +1,26 @@
+{
+  "before": [
+    {
+      "stratum": "returning",
+      "events": 18,
+      "trials": 30
+    },
+    {
+      "stratum": "walk-in",
+      "events": 16,
+      "trials": 20
+    }
+  ],
+  "after": [
+    {
+      "stratum": "returning",
+      "events": 21,
+      "trials": 30
+    },
+    {
+      "stratum": "referral",
+      "events": 32,
+      "trials": 40
+    }
+  ]
+}

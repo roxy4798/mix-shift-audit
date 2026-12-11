@@ -1,0 +1,26 @@
+{
+  "before": [
+    {
+      "stratum": "standard",
+      "events": 81,
+      "trials": 90
+    },
+    {
+      "stratum": "complex",
+      "events": 1,
+      "trials": 10
+    }
+  ],
+  "after": [
+    {
+      "stratum": "standard",
+      "events": 10,
+      "trials": 10
+    },
+    {
+      "stratum": "complex",
+      "events": 18,
+      "trials": 90
+    }
+  ]
+}

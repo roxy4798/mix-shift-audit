@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "input_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "pooled": {
+      "type": "object",
+      "properties": {
+        "before": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+        },
+        "after": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+        },
+        "change": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+        }
+      },
+      "required": [
+        "before",
+        "after",
+        "change"
+      ],
+      "additionalProperties": false
+    },
+    "only_before": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120,
+        "pattern": "\\S"
+      },
+      "uniqueItems": true
+    },
+    "only_after": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120,
+        "pattern": "\\S"
+      },
+      "uniqueItems": true
+    },
+    "coverage": {
+      "type": "object",
+      "properties": {
+        "before": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+        },
+        "after": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+        }
+      },
+      "required": [
+        "before",
+        "after"
+      ],
+      "additionalProperties": false
+    },
+    "common": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "pooled_change": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+            },
+            "standardized_before": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+            },
+            "standardized_after": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+            },
+            "within_change": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+            },
+            "mix_change": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+            },
+            "residual": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+            },
+            "reversal": {
+              "type": "boolean"
+            },
+            "strata": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "stratum": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120,
+                    "pattern": "\\S"
+                  },
+                  "reference_weight": {
+                    "type": "string",
+                    "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+                  },
+                  "rate_change": {
+                    "type": "string",
+                    "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+                  },
+                  "within_contribution": {
+                    "type": "string",
+                    "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+                  },
+                  "mix_contribution": {
+                    "type": "string",
+                    "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+                  }
+                },
+                "required": [
+                  "stratum",
+                  "reference_weight",
+                  "rate_change",
+                  "within_contribution",
+                  "mix_contribution"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "pooled_change",
+            "standardized_before",
+            "standardized_after",
+            "within_change",
+            "mix_change",
+            "residual",
+            "reversal",
+            "strata"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "input_sha256",
+    "pooled",
+    "only_before",
+    "only_after",
+    "coverage",
+    "common"
+  ],
+  "additionalProperties": false
+}
